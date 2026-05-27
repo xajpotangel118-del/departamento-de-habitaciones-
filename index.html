@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Camino Real Guatemala - 5 Estrellas</title>
+    <style>
+        /* Estilos Globales - Paleta Elegante 5 Estrellas */
+        :root {
+            --dorado: #c5a880;
+            --dorado-oscuro: #a3875f;
+            --oscuro: #1a1a1a;
+            --gris-claro: #f8f9fa;
+            --gris-texto: #555;
+            --blanco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Segoe UI', serif;
+        }
+
+        body {
+            background-color: var(--gris-claro);
+            color: var(--oscuro);
+            line-height: 1.6;
+        }
+
+        /* Encabezado e Información del Hotel */
+        header {
+            background-color: var(--blanco);
+            border-bottom: 1px solid #ddd;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hotel-info h1 {
+            font-size: 24px;
+            color: var(--oscuro);
+            font-weight: 700;
+        }
+
+        .stars {
+            color: var(--dorado);
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        .hotel-contacto {
+            text-align: right;
+            font-size: 14px;
+            color: var(--gris-texto);
+        }
+
+        .hotel-contacto a {
+            color: var(--dorado-oscuro);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Barra de Reserva y Calendario (Basado en la imagen) */
+        .booking-bar {
+            background-color: var(--blanco);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: 20px 10%;
+            padding: 20px;
+            border-radius: 4px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) 150px;
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--gris-texto);
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--dorado);
+        }
+
+        .btn-buscar {
+            background-color: var(--oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-buscar:hover {
+            background-color: var(--dorado-oscuro);
+        }
+
+        /* Sección de Habitaciones */
+        .container {
+            max-width: 80%;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--dorado);
+            margin: 10px auto 0;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .room-card {
+            background-color: var(--blanco);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Usamos imágenes genéricas de alta calidad simulando la referencia */
+        .room-img {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .room-1 { background-image: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=600&auto=format&fit=crop'); }
+        .room-2 { background-image: url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=600&auto=format&fit=crop'); }
+        .room-3 { background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=600&auto=format&fit=crop'); }
+
+        .room-details {
+            padding: 25px;
+        }
+
+        .room-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--oscuro);
+        }
+
+        .room-desc {
+            font-size: 14px;
+            color: var(--gris-texto);
+            margin-bottom: 20px;
+            height: 65px;
+            overflow: hidden;
+        }
+
+        .room-price {
+            font-size: 22px;
+            color: var(--dorado-oscuro);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .room-price span {
+            font-size: 14px;
+            color: var(--gris-texto);
+            font-weight: normal;
+        }
+
+        .btn-reserve {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: transparent;
+            color: var(--oscuro);
+            border: 1px solid var(--oscuro);
+            padding: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-reserve:hover {
+            background-color: var(--oscuro);
+            color: var(--blanco);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--oscuro);
+            color: #888;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hotel-info">
+            <h1>El Westin Camino Real, Guatemala</h1>
+            <div class="stars">★★★★★</div>
+        </div>
+        <div class="hotel-contacto">
+            <p>📍 Zona 10, Guatemala City, Guatemala</p>
+            <p>📞 Teléfono: <a href="tel:+50223333000">+502 2333-3000</a></p>
+        </div>
+    </header>
+
+    <section class="booking-bar">
+        <div class="form-group">
+            <label for="checkin">Fecha de Entrada</label>
+            <input type="date" id="checkin" required>
+        </div>
+        <div class="form-group">
+            <label for="checkout">Fecha de Salida</label>
+            <input type="date" id="checkout" required>
+        </div>
+        <div class="form-group">
+            <label for="guests">Huéspedes</label>
+            <select id="guests">
+                <option value="1">1 Adulto</option>
+                <option value="2">2 Adultos</option>
+                <option value="3">3 Adultos</option>
+                <option value="4">4 Adultos</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="tarifas">Tarifas Especiales</label>
+            <select id="tarifas">
+                <option>Tarifa regular más baja</option>
+                <option>Tarifa Corporativa</option>
+                <option>Miembro Marriott Bonvoy</option>
+            </select>
+        </div>
+        <button class="btn-buscar" onclick="verificarDisponibilidad()">Ver Tarifas</button>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Habitaciones Disponibles</h2>
+        
+        <div class="rooms-grid">
+            
+            <div class="room-card">
+                <div class="room-img room-1"></div>
+                <div class="room-details">
+                    <h3 class="room-title">Habitación Deluxe King</h3>
+                    <p class="room-desc">Elegante habitación con cama King-size, vistas panorámicas a la ciudad, baño de mármol y acceso a internet de alta velocidad.</p>
+                    <div class="room-price">Q 1,450 <span>/ Noche</span></div>
+                    <button class="btn-reserve" onclick="reservarHabitacion('Deluxe King', 1450)">Reservar Ahora</button>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-img room-2"></div>
+                <div class="room-details">
+                    <h3 class="room-title">Habitación Doble Queen</h3>
+                    <p class="room-desc">Ideal para familias. Cuenta con dos cómodas camas Queen-size, área de escritorio ejecutiva, minibar y acabados de lujo.</p>
+                    <div class="room-price">Q 1,600 <span>/ Noche</span></div>
+                    <button class="btn-reserve" onclick="reservarHabitacion('Doble Queen', 1600)">Reservar Ahora</button>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-img room-3"></div>
+                <div class="room-details">
+                    <h3 class="room-title">Executive Suite</h3>
+                    <p class="room-desc">Máximo confort y exclusividad. Incluye sala de estar independiente, tina de hidromasaje y acceso exclusivo al Club Lounge.</p>
+                    <div class="room-price">Q 2,850 <span>/ Noche</span></div>
+                    <button class="btn-reserve" onclick="reservarHabitacion('Executive Suite', 2850)">Reservar Ahora</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 El Westin Camino Real, Guatemala. Todos los derechos reservados. Desarrollo de simulación de reserva de lujo.</p>
+    </footer>
+
+    <script>
+        // Establecer por defecto la fecha de hoy y de mañana en los calendarios
+        window.onload = function() {
+            const hoy = new Date();
+            const mañana = new Date(hoy);
+            mañana.setDate(mañana.getDate() + 1);
+
+            document.getElementById('checkin').value = hoy.toISOString().split('T')[0];
+            document.getElementById('checkout').value = mañana.toISOString().split('T')[0];
+        }
+
+        function verificarDisponibilidad() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            
+            if(!checkin || !checkout) {
+                alert("Por favor, seleccione las fechas de su estadía.");
+                return;
+            }
+            alert(`Buscando habitaciones disponibles desde el ${checkin} hasta el ${checkout}...`);
+        }
+
+        function reservarHabitacion(nombreHabitacion, precio) {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const huespedes = document.getElementById('guests').value;
+
+            if(!checkin || !checkout) {
+                alert("Por favor, elija las fechas en el calendario antes de reservar.");
+                return;
+            }
+
+            alert(`¡Excelente elección!\n\nHa solicitado reservar la "${nombreHabitacion}"\nDesde: ${checkin}\nHasta: ${checkout}\nPara: ${huespedes} adulto(s)\nPrecio por noche: Q ${precio}.00\n\nSu solicitud está siendo procesada.`);
+        }
+    </script>
+</body>
+</html>
